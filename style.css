@@ -290,7 +290,6 @@ h2::after {
     flex-direction: column;
     align-items: flex-start;
 }
-}
 
 /* Верхний левый и нижний правый уголки при наведении */
 .card::before,
@@ -352,12 +351,18 @@ h2::after {
 .card p {
     color: var(--text-muted);
     font-size: 0.98rem;
+    margin-bottom: 2rem; /* Увеличивает расстояние от текста до кнопки */
     transition: color 0.3s ease;
 }
 
 .card:hover p {
     color: #cbd5e1;
 }
+
+.card .btn {
+    margin-top: auto; /* Выравнивает все кнопки по нижней линии */
+}
+
 
 /* Фишка 5: Калькулятор в стиле спортивного хронографа */
 .calc-box {
