@@ -79,9 +79,7 @@ header {
     transform: translateY(-2px);
 }
 .logo.no-hover:hover {
-    transform: none;
-    box-shadow: none; 
-    cursor: default;  
+    transform: none; 
 }
 
 
