@@ -79,8 +79,8 @@ header {
 }
 
 .logo::before {
-    content: "⚡";
     font-style: normal;
+    font-weight: bold;
     -webkit-text-fill-color: initial;
     font-size: 1.35rem;
     filter: drop-shadow(0 0 8px var(--primary-glow));
