@@ -61,8 +61,8 @@ header {
 
 .logo {
     font-size: 1.65rem;
-    font-weight: 900;
-    font-style: italic;
+    font-weight: 1000;
+    font-style: normal;
     letter-spacing: -1px;
     background: var(--gradient);
     -webkit-background-clip: text;
@@ -132,7 +132,6 @@ header {
 
 /* Фишка 1: Пульсирующий статус-бейдж над заголовком */
 .hero::before {
-    content: "● LIVE TELEMETRY • RUN PERFORMANCE";
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 800;
@@ -232,7 +231,6 @@ header {
 }
 
 .btn::after {
-    content: "→";
     font-size: 1.2rem;
     transition: transform 0.25s ease;
 }
