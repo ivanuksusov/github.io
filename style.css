@@ -60,18 +60,16 @@ header {
 }
 
 .logo {
-    font-size: 1.65rem;
-    font-weight: 1000;
+    font-size: 20px;
+    font-weight: 800;
     font-style: normal;
-    letter-spacing: -1px;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    transition: transform 0.25s ease;
+    color: #111827;
+    background-color: #b8ff00;
+    padding: 6px 14px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .logo:hover {
