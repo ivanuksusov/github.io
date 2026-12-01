@@ -166,7 +166,7 @@ header {
     pointer-events: none;
 }
 
-/* Фишка 2: Анимированный градиентный заголовок */
+
 .hero h1 {
     font-size: 3.4rem;
     font-weight: 900;
@@ -176,13 +176,8 @@ header {
     margin: 0 auto 1.4rem;
     position: relative;
     z-index: 2;
-    background: linear-gradient(90deg, #ffffff 0%, #c8ff00 50%, #00f5d4 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: textShine 5s linear infinite;
+    color: var(--primary);
 }
-
 @keyframes textShine {
     to { background-position: 200% center; }
 }
