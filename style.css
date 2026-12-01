@@ -65,26 +65,22 @@ header {
     font-weight: 800;
     font-style: normal;
     text-decoration: none;
-    color: #0f172a; /* Тёмный текст, как на кнопках */
-    background: linear-gradient(90deg, #b8ff00, #00e676); /* Градиент как у кнопок */
+    color: #0f172a; /* Тёмный текст */
+    background: linear-gradient(90deg, #b8ff00, #00e676); /* Яркий фон как у кнопки */
     padding: 8px 16px;
     border-radius: 8px;
     letter-spacing: 0.3px;
-    box-shadow: 0 4px 15px rgba(184, 255, 0, 0.25); /* Лёгкое свечение, как у кнопок */
-    transition: transform 0.2s ease;
 }
 
-/* Плавное приподнимание при наведении мышкой */
-.logo:hover {
+/* Анимация при наведении (работает только на других страницах, где нет класса no-hover) */
+.logo:not(.no-hover):hover {
     transform: translateY(-2px);
-}
-.logo.no-hover:hover {
-    transform: none; 
+    box-shadow: 0 4px 15px rgba(184, 255, 0, 0.25);
 }
 
-
-.logo:hover {
-    transform: scale(1.04);
+/* Отключение реакций на главной странице */
+.logo.no-hover {
+    cursor: default;
 }
 
 .logo::before {
