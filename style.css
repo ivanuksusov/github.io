@@ -214,6 +214,7 @@ header {
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
+
 .btn::before {
     content: "";
     position: absolute;
@@ -374,6 +375,10 @@ h2::after {
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 28px 60px -15px rgba(9, 13, 22, 0.45);
     position: relative;
+}
+.calc-box .btn {
+    display: flex;
+    margin: 1.5rem auto 0; 
 }
 
 .form-group {
