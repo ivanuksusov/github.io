@@ -39,16 +39,15 @@ main {
     flex: 1;
 }
 
-/* Шапка (Темный стеклянный стиль) */
 header {
-    background: rgba(9, 13, 22, 0.88);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #131c2e; /* Сплошной темный цвет, заметно светлее фона .hero (#090d16) */
+    border-bottom: 2px solid #1e293b; /* Четкая разделительная полоса снизу */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Тень для визуального объема */
     position: sticky;
     top: 0;
     z-index: 100;
 }
+
 
 .nav-container {
     max-width: 1140px;
