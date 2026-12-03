@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RunHelper — Калькулятор темпа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">RunHelper</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="training.html">Тренировки</a></li>
+                <li><a href="calculator.html" class="active">Калькулятор темпа</a></li>
+                <li><a href="routes.html">Маршруты</a></li>
+                <li><a href="nutrition.html">Питание</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Калькулятор темпа</h2>
+            
+            <div class="calc-box">
+                <div class="form-group">
+                    <label for="distance">Дистанция (км)</label>
+                    <input type="number" id="distance" step="0.1" min="0.1" value="10" placeholder="Например, 10">
+                </div>
+
+                <div class="form-group">
+                    <label for="hours">Часы</label>
+                    <input type="number" id="hours" min="0" max="99" value="0" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="minutes">Минуты</label>
+                    <input type="number" id="minutes" min="0" max="59" value="50" placeholder="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="seconds">Секунды</label>
+                    <input type="number" id="seconds" min="0" max="59" value="0" placeholder="0">
+                </div>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button type="button" class="btn" onclick="calculatePace()">Рассчитать</button>
+                </div>
+
+                <div class="result" id="result" style="margin-top: 2.5rem; text-align: center; color: #b8f200; font-size: 1.15rem; font-weight: 700; line-height: 1.8;">
+                    Средний темп: <strong>5:00 мин/км</strong><br>
+                    Скорость: <strong>12.00 км/ч</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 RunHelper — Помощник для любителей бега и спорта</p>
+    </footer>
+
+    <script>
+        function calculatePace() {
+            const distance = parseFloat(document.getElementById('distance').value);
+            const hours = parseInt(document.getElementById('hours').value) || 0;
+            const minutes = parseInt(document.getElementById('minutes').value) || 0;
+            const seconds = parseInt(document.getElementById('seconds').value) || 0;
+            const resultBox = document.getElementById('result');
+
+            const totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+
+            if (!distance || distance <= 0 || totalSeconds <= 0) {
+                resultBox.innerHTML = 'Введите корректную дистанцию и время.';
+                return;
+            }
+
+            const paceSecondsTotal = totalSeconds / distance;
+            let paceMin = Math.floor(paceSecondsTotal / 60);
+            let paceSec = Math.round(paceSecondsTotal % 60);
+
+            if (paceSec === 60) {
+                paceMin += 1;
+                paceSec = 0;
+            }
+
+            const formattedSec = paceSec < 10 ? '0' + paceSec : paceSec;
+            const speed = (distance / (totalSeconds / 3600)).toFixed(2);
+
+            resultBox.innerHTML = `
+                Средний темп: <strong>${paceMin}:${formattedSec} мин/км</strong><br>
+                Скорость: <strong>${speed} км/ч</strong>
+            `;
+        }
+    </script>
+
+</body>
+</html>
