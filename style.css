@@ -365,6 +365,17 @@ h2::after {
 
 
 /* Фишка 5: Калькулятор в стиле спортивного хронографа */
+/* Полностью убираем стрелки у числовых полей */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
 .calc-box {
     background: var(--dark);
     color: var(--white);
