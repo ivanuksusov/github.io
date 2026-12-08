@@ -1,16 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RunHelper — Маршруты Великого Новгорода</title>
     <link rel="stylesheet" href="style.css">
-    
-    <!-- Подключение стилей и скрипта Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com" />
-    <script src="https://unpkg.com"></script>
-
-    <!-- Обязательные стили для корректной работы контейнера карты -->
     <style>
         .mini-map {
             width: 100%;
@@ -18,8 +12,12 @@
             border-radius: 8px;
             overflow: hidden;
             margin-bottom: 12px;
-            z-index: 1;
-            position: relative;
+        }
+        .mini-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
         }
     </style>
 </head>
@@ -50,42 +48,54 @@
                 
                 <div class="card">
                     <h3>Кремлёвский парк</h3>
-                    <div class="mini-map" id="map-kremlin"></div>
+                    <div class="mini-map">
+                        <iframe src="https://yandex.ru" loading="lazy"></iframe>
+                    </div>
                     <p><strong>Дистанция:</strong> 5 км • <strong>Покрытие:</strong> асфальт и дорожки.<br>Классический ровный маршрут вдоль стен Новгородского Кремля и Монумента Победы.</p>
                     <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn">Открыть в Яндекс Картах</a>
                 </div>
 
                 <div class="card">
                     <h3>Набережная Александра Невского</h3>
-                    <div class="mini-map" id="map-embankment"></div>
+                    <div class="mini-map">
+                        <iframe src="https://yandex.ru" loading="lazy"></iframe>
+                    </div>
                     <p><strong>Дистанция:</strong> 4–6 км • <strong>Покрытие:</strong> плитка и асфальт.<br>Живописная трасса вдоль реки Волхов на Торговой стороне с видом на Кремль и Ярославово дворище.</p>
                     <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn">Открыть в Яндекс Картах</a>
                 </div>
 
                 <div class="card">
                     <h3>Веряжский парк</h3>
-                    <div class="mini-map" id="map-veryazha"></div>
+                    <div class="mini-map">
+                        <iframe src="https://yandex.ru" loading="lazy"></iframe>
+                    </div>
                     <p><strong>Дистанция:</strong> 3–5 км • <strong>Покрытие:</strong> благоустроенные дорожки и грунт.<br>Современная парковая зона в Западном районе вдоль реки Веряжи для спокойных кроссов.</p>
                     <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn">Открыть в Яндекс Картах</a>
                 </div>
 
                 <div class="card">
                     <h3>Парк 30-летия Октября</h3>
-                    <div class="mini-map" id="map-30october"></div>
+                    <div class="mini-map">
+                        <iframe src="https://yandex.ru" loading="lazy"></iframe>
+                    </div>
                     <p><strong>Дистанция:</strong> 3–4 км • <strong>Покрытие:</strong> асфальт и утоптанный грунт.<br>Большой зеленый парк на Торговой стороне с тенистыми аллеями для тренировок в жару.</p>
                     <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn">Открыть в Яндекс Картах</a>
                 </div>
 
                 <div class="card">
                     <h3>Парк Юности</h3>
-                    <div class="mini-map" id="map-yunosti"></div>
+                    <div class="mini-map">
+                        <iframe src="https://yandex.ru" loading="lazy"></iframe>
+                    </div>
                     <p><strong>Дистанция:</strong> 2–4 км • <strong>Покрытие:</strong> асфальтированные дорожки.<br>Удобный локальный маршрут в Завокзальном районе с хорошим освещением для вечерних пробежек.</p>
                     <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn">Открыть в Яндекс Картах</a>
                 </div>
 
                 <div class="card">
                     <h3>Парк 45-летия «Акрона»</h3>
-                    <div class="mini-map" id="map-akron"></div>
+                    <div class="mini-map">
+                        <iframe src="https://yandex.ru" loading="lazy"></iframe>
+                    </div>
                     <p><strong>Дистанция:</strong> 3–5 км • <strong>Покрытие:</strong> дорожки и лесопарковые тропы.<br>Тихий парк на юге города по дороге в сторону Юрьева монастыря для длительных пробежек.</p>
                     <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn">Открыть в Яндекс Картах</a>
                 </div>
@@ -97,63 +107,6 @@
     <footer>
         <p>© 2026 RunHelper — Помощник для любителей бега и спорта</p>
     </footer>
-
-    <script>
-        const routesData = {
-            'map-kremlin': [
-                [58.5255, 31.2750], [58.5235, 31.2705], [58.5205, 31.2700],
-                [58.5185, 31.2735], [58.5195, 31.2780], [58.5230, 31.2790],
-                [58.5255, 31.2750]
-            ],
-            'map-embankment': [
-                [58.5265, 31.2865], [58.5230, 31.2845], [58.5195, 31.2830],
-                [58.5155, 31.2815], [58.5120, 31.2800]
-            ],
-            'map-veryazha': [
-                [58.5335, 31.2190], [58.5315, 31.2210], [58.5290, 31.2205],
-                [58.5265, 31.2185], [58.5285, 31.2170], [58.5335, 31.2190]
-            ],
-            'map-30october': [
-                [58.5330, 31.2940], [58.5315, 31.2995], [58.5280, 31.3005],
-                [58.5265, 31.2950], [58.5295, 31.2925], [58.5330, 31.2940]
-            ],
-            'map-yunosti': [
-                [58.5515, 31.2380], [58.5510, 31.2435], [58.5475, 31.2430],
-                [58.5475, 31.2375], [58.5515, 31.2380]
-            ],
-            'map-akron': [
-                [58.5030, 31.2620], [58.5015, 31.2675], [58.4975, 31.2665],
-                [58.4970, 31.2605], [58.5005, 31.2595], [58.5030, 31.2620]
-            ]
-        };
-
-        Object.entries(routesData).forEach(([mapId, coords]) => {
-            const container = document.getElementById(mapId);
-            if (!container) return;
-
-            const map = L.map(mapId, { scrollWheelZoom: false });
-
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(map);
-
-            const trackLine = L.polyline(coords, {
-                color: '#ff4757',
-                weight: 4,
-                opacity: 0.85
-            }).addTo(map);
-
-            L.circleMarker(coords[0], {
-                radius: 6,
-                fillColor: '#2ed573',
-                color: '#ffffff',
-                weight: 2,
-                fillOpacity: 1
-            }).addTo(map).bindPopup('Старт маршрута');
-
-            map.fitBounds(trackLine.getBounds(), { padding: [15, 15] });
-        });
-    </script>
 
 </body>
 </html>
