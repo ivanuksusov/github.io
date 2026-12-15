@@ -519,4 +519,25 @@ footer {
     margin-top: 0;
     flex-grow: 1;
 }
+/* Кнопка перехода на карту */
+.map-btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background-color: var(--primary, #a3e635); /* Использует ваш основной цвет */
+    color: #111827;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.map-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
 
