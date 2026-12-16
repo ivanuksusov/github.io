@@ -519,6 +519,9 @@ footer {
     margin-top: 0;
     flex-grow: 1;
 }
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
 /* Кнопка перехода на карту */
 .map-btn {
     display: inline-block;
@@ -621,4 +624,19 @@ footer {
         border-radius: 22px;
     }
 }
+ /* Уменьшаем фоновое пятно, чтобы не вылезало за края */
+    .hero::after {
+        width: 100%;
+    }
 
+    /* Разрешаем перенос длинных слов в заголовках */
+    .hero h1, h2, .card h3 {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+
+    /* Чуть уменьшаем шрифт главного заголовка для узких экранов */
+    .hero h1 {
+        font-size: 1.85rem;
+    }
+}
